@@ -25,6 +25,7 @@ Uma matriz uni-dimensional capaz de conter qualquer tipo de dado
 Uma estrutura de dados bi-dimensional com colunas de diferentes tipos
 
 data = {‘País’: [‘Portugal’, ‘Peru’, ‘Chile’], ‘Capital’: [‘Lisboa’, ‘Lima’, ‘Santiago’], ‘População’: [751000, 1120000, 695000]}
+
 df = pd.DataFrame(data, columns=[‘País’, ‘Capital’, ‘População’])
 
 ![](https://i2.wp.com/www.vooo.pro/insights/wp-content/uploads/2018/01/pandas2.png?w=355&ssl=1)
@@ -93,4 +94,108 @@ População 695000
 ### Ler e escrever em CSV
 >>> pd.read_csv(‘arquivo.csv’, header=None, nrows=5) 
 >>> pd.to_csv(‘meudf.csv’)
+
+### Ler e escrever em Excel
+>>> pd.read_excel(‘arquivo.xls’, sheetname=‘Pasta1’) 
+>>> pd.to_excel(‘meudf.csv’, sheetname=‘Pasta1’)
+
+### Ler múltiplas pastas de um mesmo arquivo
+>>> xlsx = pd.ExcelFile(arquivo.xls’) 
+>>> df = pd.read_excel(xlsx, ‘Pasta1’)
+
+### Ler e escrever query SQL ou tabela de dados
+>>> from sqlalchemy import create_engine 
+>>> engine = create_engine(‘sqlite:///:memory:’) 
+>>> pd.read_sql(“SELECT * FROM m_tabela;”, engine) 
+>>> pd.read_sql_table(‘m_tabela’, engine) 
+>>> pd.read_sql_query(“SELECT * FROM m_tabela;”, engine)
+#read_sql() é um wrapper conveniente ao redor de read_sql_table() e de read_sql_query() 
+>>> pd.to_sql(meuDf’, engine)
+
 ***
+## Deletando
+#Deleta valores das linhas 
+>>> s.drop([‘a’, ‘c’]) 
+
+#Deleta valores das colunas 
+>>> s.drop(‘País’, axis=1)
+
+***
+## Ordem e classificação
+#Ordena por linha ou coluna 
+>>> df.sort_index(by=’País’) 
+
+#Ordena por valores 
+>>> s.order() 
+
+#Classifica as entradas
+ >>> df.rank()
+
+***
+## Recuperando informações de séries e dataframes
+Informações básicas
+#(linhas, colunas) 
+>>> df.shape 
+
+#Descreve o índice 
+>>> df.index 
+
+#Descreve as colunas 
+>>> df.columns 
+
+#Info sobre o dataframe 
+>>> df.info() 
+
+#Número de valores não-NA 
+>>> df.count()
+
+***
+
+## Resumos
+#Soma de valores 
+>>> df.sum() 
+
+#Soma acumulada 
+>>> df.cumsum() 
+
+#Valores max e min 
+>>>df.min/df.max() 
+
+#Sumário estatístico 
+>>>df.describe() 
+
+#Média dos valores 
+>>>df.mean() 
+
+#Mediana dos valores 
+>>>df.median()
+
+***
+## Aplicando funções
+>>> f = lambda x: x*2 
+
+#Aplica a função 
+>>> df.apply(f) 
+
+#Aplica a função por elemento 
+>>> df.applymap(f)
+***
+
+## Alinhamento de dados
+Alinhamento interno de dados
+>>> s3 = pd.Series([7, -2, 3], index=[‘a’, ’c’, ’d’]) 
+>>> s + s3 
+a 10.0 
+b NaN 
+c 5.0 
+d 7.0
+Operações aritméticas com métodos de preenchimento
+#É possível alinhar dados usando métodos de preenchimento.
+>>> s.add(s3, fill_value = 0) 
+a 10.0 
+b -5.0 
+c 5.0 
+d 7.0 
+>>> s.sub(s3, fill_value = 2) 
+>>> s.div(s3, fill_value = 4) 
+>>> s.mul(s3, fill_value = 3)
